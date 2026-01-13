@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant POS (Offline First)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="brand">🚀 FastBite POS</div>
+        <div class="info">
+            <span id="live-clock">--:--</span>
+            <button id="nav-btn" class="btn-secondary">Manager</button>
+        </div>
+    </header>
+
+    <main id="app-container">
+        
+        <section id="billing-screen" class="screen active">
+            <div class="billing-layout">
+                <div class="panel-left">
+                    <div class="order-type-buttons">
+                        <button id="btn-dine-in" class="btn-big active">🪑 Dine-In</button>
+                        <button id="btn-take-away" class="btn-big">📦 Take-Away</button>
+                    </div>
+                    <div id="table-grid" class="table-grid">
+                        </div>
+                </div>
+
+                <div class="panel-middle">
+                    <input type="text" id="menu-search" placeholder="Search item...">
+                    <div id="menu-grid" class="menu-list">
+                        </div>
+                </div>
+
+                <div class="panel-right">
+                    <div class="cart-header">
+                        <h3>Current Bill</h3>
+                        <span id="active-target-name">Select Table</span>
+                    </div>
+                    <div id="cart-items" class="cart-items">
+                        </div>
+                    <div class="cart-footer">
+                        <div class="total-row">Total: ₹<span id="cart-total">0</span></div>
+                        <button id="btn-generate-bill" class="btn-primary full-width" disabled>Generate Bill</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="manager-screen" class="screen hidden">
+            <div class="manager-tabs">
+                <button class="tab-btn active" data-tab="mgr-menu">Menu</button>
+                <button class="tab-btn" data-tab="mgr-tables">Tables</button>
+                <button class="tab-btn" data-tab="mgr-history">History</button>
+            </div>
+            
+            <div id="mgr-content" class="mgr-content">
+                </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
